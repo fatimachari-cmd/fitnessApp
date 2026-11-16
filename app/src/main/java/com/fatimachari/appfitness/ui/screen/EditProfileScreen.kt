@@ -66,26 +66,26 @@ fun EditProfileScreen(
                 painter = painterResource(id = R.drawable.ic_launcher_foreground),
                 contentDescription = null,
                 modifier = Modifier
-                    .padding(start = 24.dp)
+                    .padding(start = 16.dp)
                     .size(100.dp)
                     .clip(CircleShape)
                     .background(Color.Black)
 
             )
-            Column(Modifier.fillMaxWidth().padding(end = 8.dp), horizontalAlignment = Alignment.End) {
+            Column(Modifier.fillMaxWidth().padding(end = 16.dp), horizontalAlignment = Alignment.End) { // CAMBIO: 8 -> 16
                 Button(onClick = {}) { Text(text = "Canviar foto") }
                 Button(onClick = {}) { Text(text = "Eliminar foto") }
             }
         }
         Text(text = "Dades personals",fontWeight = FontWeight.Bold, modifier = Modifier
-            .padding(top = 16.dp, start = 8.dp))
+            .padding(top = 16.dp, start = 16.dp))
 
         OutlinedTextField(
             value = nomNou,
             onValueChange = { nomNou = it },
             label = { Text("Nom complet") },
             modifier = Modifier
-                .padding(10.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp)
                 .fillMaxWidth()
         )
 
@@ -94,7 +94,7 @@ fun EditProfileScreen(
             onValueChange = { emailNou = it },
             label = { Text("Email") },
             modifier = Modifier
-                .padding(10.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp)
                 .fillMaxWidth()
         )
 
@@ -106,7 +106,7 @@ fun EditProfileScreen(
                 dataNaixementNova = formatMillis(millis)
             },
             modifier = Modifier
-                .padding(10.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp)
                 .fillMaxWidth()
         )
 
@@ -116,12 +116,12 @@ fun EditProfileScreen(
             valorSeleccionat = genereNou,
             onValorSeleccionat = { genereNou = it },
             modifier = Modifier
-                .padding(10.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp)
                 .fillMaxWidth()
         )
 
         Text(text = "Dades físiques",fontWeight = FontWeight.Bold, modifier = Modifier
-            .padding(10.dp))
+            .padding(start = 16.dp, top = 16.dp, bottom = 6.dp))
 
         Row {
             OutlinedTextField(
@@ -132,7 +132,7 @@ fun EditProfileScreen(
                 label = { Text("Alçada (cm)") },
                 modifier = Modifier
                     .weight(1f)
-                    .padding(start = 8.dp, end = 4.dp)
+                    .padding(start = 16.dp, end = 4.dp)
             )
 
             OutlinedTextField(
@@ -153,7 +153,7 @@ fun EditProfileScreen(
                 label = { Text("Objectiu (kg)") },
                 modifier = Modifier
                     .weight(1f)
-                    .padding(start = 4.dp, end = 8.dp)
+                    .padding(start = 4.dp, end = 16.dp)
             )
         }
 
@@ -161,9 +161,9 @@ fun EditProfileScreen(
             text = "Objectiu principal",
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(
-                start = 18.dp,
-                top = 18.dp,
-                end = 18.dp,
+                start = 16.dp,
+                top = 16.dp,
+                end = 16.dp,
                 bottom = 8.dp
             )
         )
@@ -174,14 +174,14 @@ fun EditProfileScreen(
             onValorSeleccionat = { objectiuNou = it },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp)
+                .padding(horizontal = 16.dp)
         )
 
         Button(
             onClick = {
                 guardar(nomNou, emailNou, dataNaixementNova, genereNou, alçadaNou, pesNou,
                     pesObjectiuNou, objectiuNou, nivellActivitatNou) },
-            modifier = Modifier.fillMaxWidth().padding(18.dp)
+            modifier = Modifier.fillMaxWidth().padding(16.dp)
         ) {
             Text(text = "Guardar dades")
         }

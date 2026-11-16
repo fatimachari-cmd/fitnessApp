@@ -1,4 +1,3 @@
-
 package com.fatimachari.appfitness.ui.screen
 
 import androidx.compose.foundation.Image
@@ -80,7 +79,7 @@ fun ProfileScreen(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .padding(8.dp),
+                    .padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
@@ -133,7 +132,7 @@ fun ProfileScreen(
                 .padding(horizontal = 16.dp),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Text(objectiu, Modifier.padding(8.dp))
+            Text(objectiu, Modifier.padding(16.dp))
         }
 
         // Caixa de nivell d'activitat
@@ -154,7 +153,7 @@ fun ProfileScreen(
                 .padding(horizontal = 16.dp),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Text(nivellActivitat, Modifier.padding(8.dp))
+            Text(nivellActivitat, Modifier.padding(16.dp))
         }
     }
 

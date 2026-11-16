@@ -47,22 +47,22 @@ fun WeightTrackingScreen(
             Card(Modifier
                 .weight(1f)
                 .padding(8.dp)){
-                Text("pes actual")
-                Text("$pesActual kg")
+                Text("pes actual", Modifier.padding(start = 12.dp, top = 12.dp))
+                Text("$pesActual kg", Modifier.padding(start = 12.dp, bottom = 12.dp))
             }
             Card(Modifier
                 .weight(1f)
                 .padding(8.dp)){
-                Text("pes objectiu")
-                Text("$pesObjectiu kg")
+                Text("pes objectiu", Modifier.padding(start = 12.dp, top = 12.dp))
+                Text("$pesObjectiu kg", Modifier.padding(start = 12.dp, bottom = 12.dp))
             }
             Card(Modifier
                 .weight(1f)
                 .padding(8.dp)){
 
-                Text("IMC")
+                Text("IMC", Modifier.padding(start = 12.dp, top = 12.dp))
                 var imc = CalcularIMC.calcularIMC(pesActual, alçada)
-                Text(imc.toString())
+                Text(imc.toString(), Modifier.padding(start = 12.dp, bottom = 12.dp))
             }
         }
 
@@ -89,17 +89,17 @@ fun WeightTrackingScreen(
         },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = 16.dp)){
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)){
             Text("Guardar pes")
         }
 
-        Text("Evolució del pes ", modifier = Modifier.padding(start = 16.dp, end = 16.dp,top = 32.dp, bottom = 16.dp))
+        Text("Evolució del pes ", modifier = Modifier.padding(start = 16.dp, end = 16.dp,top = 16.dp, bottom = 16.dp))
         Box(modifier = Modifier
             .fillMaxWidth()
             .height(150.dp)
             .padding(16.dp,))
 
-        Text ("Últims registres" , modifier = Modifier.padding(start = 16.dp, end = 16.dp,top = 32.dp, bottom = 16.dp))
+        Text ("Últims registres" , modifier = Modifier.padding(start = 16.dp, end = 16.dp,top = 16.dp, bottom = 16.dp))
         LazyColumn(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
             items (
                 items=  WeightTrackingList,

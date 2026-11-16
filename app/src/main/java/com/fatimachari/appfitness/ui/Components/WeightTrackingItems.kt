@@ -14,7 +14,7 @@ import com.fatimachari.appfitness.ui.theme.AppFitnessTheme
 
 @Composable
 fun  WeightTrackingItems(weightTracking: WeightTracking){
-    Row(Modifier.fillMaxWidth().padding(8.dp)){
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)){
         Text(text = formatDate (weightTracking.data), modifier = Modifier.weight(1f))
         Text("${weightTracking.pes} kg")
     }
@@ -30,4 +30,3 @@ fun WeightTrackingItemPreview() {
         WeightTrackingItems(weightTracking)
     }
 }
-

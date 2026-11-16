@@ -27,8 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.fatimachari.appfitness.ui.screen.EditProfileScreen
+import com.fatimachari.appfitness.ui.screen.ExerciceScreen
 import com.fatimachari.appfitness.ui.screen.ProfileScreen
-import com.fatimachari.appfitness.ui.screen.RutineScreen
 import com.fatimachari.appfitness.ui.screen.WeightTrackingScreen
 import com.fatimachari.appfitness.ui.theme.AppFitnessTheme
 
@@ -150,7 +150,7 @@ fun FitnessApp() {
 
                 1 -> WeightTrackingScreen(pes, pesObjectiu, alcada)
 
-                2 -> RutineScreen()
+                2 -> ExerciceScreen()
             }
         }
     }
