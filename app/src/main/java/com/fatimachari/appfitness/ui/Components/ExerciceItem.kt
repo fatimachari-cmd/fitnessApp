@@ -24,23 +24,23 @@ import com.fatimachari.appfitness.Data.Exercise
 
 @Composable
 fun ExerciceItem(exercise: Exercise) {
-    Card(modifier = Modifier.fillMaxWidth() .padding(4.dp)) {
-        Row( modifier = Modifier.padding(8.dp),) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row( modifier = Modifier.padding(12.dp)) {
 
             AsyncImage(
                 model = exercise.gifUrl.ifBlank { null },
                 contentDescription = exercise.name,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(80.dp),
+                modifier = Modifier.size(90.dp),
                 placeholder = painterResource(R.drawable.outline_fitness_center_24),
                 error = painterResource(R.drawable.outline_fitness_center_24),
                 fallback = painterResource(R.drawable.outline_fitness_center_24)
             )
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(16.dp))
 
             Column {
-                Text(exercise.name.replaceFirstChar { it.uppercase() }, fontSize = 16.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic)
-                Text(exercise.bodyParts.joinToString(), fontSize = 12.sp)
+                Text(exercise.name.replaceFirstChar { it.uppercase() }, fontSize = 18.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic)
+                Text(exercise.bodyParts.joinToString(), fontSize = 14.sp)
             }
         }
     }
