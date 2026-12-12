@@ -1,6 +1,7 @@
 package com.fatimachari.appfitness
 
 import android.content.ContentValues.TAG
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -114,6 +115,8 @@ fun FitnessApp() {
 
     var editant by remember { mutableStateOf(true) }
 
+    var foto by remember { mutableStateOf<Uri?>(null) }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
 
@@ -149,7 +152,8 @@ fun FitnessApp() {
                 // PANTALLA PERFIL
                 Screen.PROFILE -> {
                     if (editant) {
-                        EditProfileScreen(nom, email, dataNaixement, genere, alcada, pes, pesObjectiu, objectiu, nivellActivitat
+                        EditProfileScreen(nom, email, dataNaixement, genere, alcada, pes, pesObjectiu, objectiu, nivellActivitat,
+                            foto = foto, canviarFoto = { foto = it }
                         ) { nomNou, emailNou, dataNaixementNova, genereNou, alcadaNova, pesNou, pesObjectiuNou, objectiuNou, nivellActivitatNou ->
                             nom = nomNou
                             email = emailNou
@@ -163,7 +167,7 @@ fun FitnessApp() {
                             editant = false }
 
                     } else {
-                        ProfileScreen(nom, email, dataNaixement, genere, alcada, pes, objectiu, nivellActivitat) {
+                        ProfileScreen(nom, email, dataNaixement, genere, alcada, pes, objectiu, nivellActivitat, foto) {
                             editant = true
                         }
                     }

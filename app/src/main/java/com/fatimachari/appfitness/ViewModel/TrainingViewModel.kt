@@ -80,7 +80,7 @@ class TrainingViewModel : ViewModel() {
                     exercises = if (cursor == null) {
                         body.data
                     } else {
-                        exercises + body.data
+                        (exercises + body.data).distinctBy { it.exerciseId }
                     }
 
                     nextCursor = body.meta.nextCursor

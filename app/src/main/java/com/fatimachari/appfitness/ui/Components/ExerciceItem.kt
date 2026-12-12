@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import com.fatimachari.appfitness.R
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +42,7 @@ fun ExerciceItem(exercise: Exercise) {
             Column {
                 Text(exercise.name.replaceFirstChar { it.uppercase() }, fontSize = 18.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic)
                 Text(exercise.bodyParts.joinToString(), fontSize = 14.sp)
+                Text(exercise.targetMuscles.joinToString(), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

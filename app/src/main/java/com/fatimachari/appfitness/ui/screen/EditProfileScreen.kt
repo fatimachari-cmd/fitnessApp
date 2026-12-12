@@ -1,7 +1,24 @@
 package com.fatimachari.appfitness.ui.screen
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import com.fatimachari.appfitness.ui.Components.FotoPerfil
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,12 +37,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.fatimachari.appfitness.R
 import com.fatimachari.appfitness.ui.Components.CalendariPicker
 import com.fatimachari.appfitness.ui.Components.MenuDesplegable
 import java.io.BufferedReader
@@ -45,8 +58,16 @@ fun EditProfileScreen(
     pesObjectiu: Double,
     objectiu: String,
     nivellActivitat: String,
+    foto: Uri? = null,
+    canviarFoto: (Uri?) -> Unit = {},
     guardar: (String, String, String, String, Int, Double, Double, String, String) -> Unit
 ) {
+    var fotoNova by remember { mutableStateOf(foto) }
+    val triarFoto = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) fotoNova = uri
+    }
     var nomNou: String by remember { mutableStateOf(nom) }
     var emailNou: String by remember { mutableStateOf(email) }
     var selectedDateMillis by remember { mutableStateOf<Long?>(parseDateString(dataNaixement)) }
@@ -59,31 +80,52 @@ fun EditProfileScreen(
     var nivellActivitatNou: String by remember { mutableStateOf(nivellActivitat) }
     val opcionGenere = listOf("Masculí", "Femení", "Prefereixo no dir-ho")
     val opcionObjectiu = listOf("Guanyar massa muscular", "Redueix pes", "Manté el meu pes")
+    val opcionNivell = listOf("Sedentari", "Lleuger", "Moderat", "Actiu", "Molt actiu")
 
-    Column {
-        Row(Modifier.fillMaxWidth()) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = null,
-                modifier = Modifier
-                    .padding(start = 16.dp)
-                    .size(100.dp)
-                    .clip(CircleShape)
-                    .background(Color.Black)
-
-            )
-            Column(Modifier.fillMaxWidth().padding(end = 16.dp), horizontalAlignment = Alignment.End) { // CAMBIO: 8 -> 16
-                Button(onClick = {}) { Text(text = "Canviar foto") }
-                Button(onClick = {}) { Text(text = "Eliminar foto") }
+    Column(Modifier.verticalScroll(rememberScrollState())) {
+        Text(
+            "Editar perfil",
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 12.dp)
+        )
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            FotoPerfil(fotoNova, 100.dp, Modifier.padding(start = 16.dp))
+            Column(
+                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = {
+                        triarFoto.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Default.PhotoCamera, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(text = "Canviar foto")
+                }
+                OutlinedButton(
+                    onClick = { fotoNova = null },
+                    enabled = fotoNova != null,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(text = "Eliminar foto")
+                }
             }
         }
-        Text(text = "Dades personals",fontWeight = FontWeight.Bold, modifier = Modifier
+        Text(text = "Dades personals", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier
             .padding(top = 16.dp, start = 16.dp))
 
         OutlinedTextField(
             value = nomNou,
             onValueChange = { nomNou = it },
             label = { Text("Nom complet") },
+            leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 6.dp)
                 .fillMaxWidth()
@@ -93,6 +135,7 @@ fun EditProfileScreen(
             value = emailNou,
             onValueChange = { emailNou = it },
             label = { Text("Email") },
+            leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 6.dp)
                 .fillMaxWidth()
@@ -120,7 +163,7 @@ fun EditProfileScreen(
                 .fillMaxWidth()
         )
 
-        Text(text = "Dades físiques",fontWeight = FontWeight.Bold, modifier = Modifier
+        Text(text = "Dades físiques", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier
             .padding(start = 16.dp, top = 16.dp, bottom = 6.dp))
 
         Row {
@@ -159,6 +202,7 @@ fun EditProfileScreen(
 
         Text(
             text = "Objectiu principal",
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(
                 start = 16.dp,
@@ -177,13 +221,32 @@ fun EditProfileScreen(
                 .padding(horizontal = 16.dp)
         )
 
+        Text(
+            text = "Nivell d'activitat",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp)
+        )
+        MenuDesplegable(
+            label = "Activitat setmanal",
+            opcions = opcionNivell,
+            valorSeleccionat = nivellActivitatNou,
+            onValorSeleccionat = { nivellActivitatNou = it },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        )
+
         Button(
             onClick = {
+                canviarFoto(fotoNova)
                 guardar(nomNou, emailNou, dataNaixementNova, genereNou, alçadaNou, pesNou,
                     pesObjectiuNou, objectiuNou, nivellActivitatNou) },
-            modifier = Modifier.fillMaxWidth().padding(16.dp)
+            modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp)
         ) {
-            Text(text = "Guardar dades")
+            Icon(Icons.Default.Save, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(text = "Guardar dades", fontSize = 16.sp)
         }
     }
 }

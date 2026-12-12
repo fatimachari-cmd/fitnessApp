@@ -1,6 +1,12 @@
 package com.fatimachari.appfitness.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +62,18 @@ fun ExerciceScreen(
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
+        Text(
+            text = "Entrenament",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp)
+        )
+        Text(
+            text = "Catàleg d'exercicis",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 16.dp)
+        )
         OutlinedTextField(
             value = cercaTmp,
             onValueChange = { cercaTmp = it },
@@ -77,6 +95,46 @@ fun ExerciceScreen(
                 key = { it.exerciseId }
             ) { exercise ->
                 ExerciceItem(exercise)
+            }
+
+            if (viewModel.isLoading) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                }
+            }
+
+            viewModel.error?.let { error ->
+                item {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = error,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                        Button(
+                            onClick = {
+                                if (viewModel.exercises.isEmpty()) {
+                                    viewModel.loadExercises()
+                                } else {
+                                    viewModel.loadMore()
+                                }
+                            }
+                        ) {
+                            Text("Tornar a provar")
+                        }
+                    }
+                }
             }
         }
     }
